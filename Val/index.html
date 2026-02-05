@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #fff0f3; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; overflow: hidden; text-align: center; }
+        .container { max-width: 600px; padding: 20px; z-index: 10; }
+        h1 { color: #ff4d6d; font-size: 2.8rem; text-shadow: 2px 2px #fff; margin-bottom: 10px; }
+        
+        /* Slideshow Styles */
+        .slideshow-container { position: relative; margin: 20px auto; width: 300px; height: 300px; }
+        .mySlides { display: none; }
+        .mySlides img { width: 300px; height: 300px; object-fit: cover; border-radius: 20px; border: 6px solid white; box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+        
+        .nav-text { color: #ff4d6d; font-weight: bold; margin-top: 15px; cursor: pointer; font-size: 1.2rem; }
+        .nav-text:hover { text-decoration: underline; }
+
+        /* Hide Question initially */
+        #finalQuestion { display: none; }
+
+        .question { font-size: 2rem; color: #590d22; font-weight: bold; margin-bottom: 40px; }
+        .btn-group { position: relative; height: 60px; display: flex; justify-content: center; align-items: center; gap: 40px; }
+        button { padding: 15px 40px; font-size: 1.3rem; border-radius: 50px; border: none; cursor: pointer; font-weight: bold; transition: all 0.2s ease; }
+        #yesBtn { background-color: #ff4d6d; color: white; box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4); z-index: 20; }
+        #noBtn { background-color: #adb5bd; color: white; position: absolute; transition: 0.1s ease; }
+        
+        #successMessage { display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 90%; }
+        h2 { color: #ff4d6d; font-size: 3rem; }
+    </style>
+</head>
+<body onclick="playMusic()">
+    <audio id="bgMusic" loop>
+        <source src="imagination.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="mainCard">
+        <h1>Hi Beautiful! ❤️</h1>
+        <p><i>"In my dreams, you're with me..."</i></p>
+        
+        <div id="slideshowSection">
+            <div class="slideshow-container">
+                <div class="mySlides">
+                    <img src="WhatsApp Image 2026-02-05 at 12.55.42 PM.jpeg">
+                </div>
+                <div class="mySlides">
+                    <img src="WhatsApp Image 2026-02-05 at 12.55.43 PM (1).jpeg">
+                </div>
+                <div class="mySlides">
+                    <img src="WhatsApp Image 2026-02-05 at 12.55.43 PM.jpeg">
+                </div>
+            </div>
+            <div class="nav-text" onclick="plusSlides(1)">Press right arrow to see next pic ➔</div>
+        </div>
+
+        <div id="finalQuestion">
+            <div class="question">Will you be my Valentine?</div>
+            <div class="btn-group">
+                <button id="yesBtn" onclick="celebrate()">YES!</button>
+                <button id="noBtn" onmouseover="moveButton()">No</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="successMessage">
+        <h2>I Knew It! 🥰❤️</h2>
+        <p style="font-size: 1.5rem;">I'll see you soon!</p>
+        <div style="font-size: 5rem;">🌹✨💍</div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        let musicStarted = false;
+        
+        function playMusic() { 
+            if (!musicStarted) { 
+                music.play().catch(e => console.log("Audio play deferred")); 
+                musicStarted = true; 
+            } 
+        }
+
+        // Slideshow Logic
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            let slides = document.getElementsByClassName("mySlides");
+            // If we are on the last slide and press next
+            if (slideIndex >= slides.length) {
+                document.getElementById('slideshowSection').style.display = 'none';
+                document.getElementById('finalQuestion').style.display = 'block';
+            } else {
+                showSlides(slideIndex += n);
+            }
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            if (n > slides.length) {slideIndex = 1}    
+            if (n < 1) {slideIndex = slides.length}
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            slides[slideIndex-1].style.display = "block";  
+        }
+
+        // Valentine Button Logic
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            noBtn.style.position = "fixed";
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px
